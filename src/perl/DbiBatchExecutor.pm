@@ -181,7 +181,7 @@ sub periodicallyExecuteBatchPostgres {
       }
 
       # Execute the multi-value insert
-      print STDERR "start exec (Postgres multi-value: $numRows rows) " . localtime . "\n";
+      #print STDERR "start exec (Postgres multi-value: $numRows rows) " . localtime . "\n";
       eval {
         $multiSth->execute();
       };
@@ -190,7 +190,7 @@ sub periodicallyExecuteBatchPostgres {
         print STDERR "end exec (FAILED) " . localtime . "\n";
         die "Batch execution failed: $err\n";
       }
-      print STDERR "end exec (Postgres multi-value) " . localtime . "\n";
+      #print STDERR "end exec (Postgres multi-value) " . localtime . "\n";
 
       $multiSth->finish();
     } else {
